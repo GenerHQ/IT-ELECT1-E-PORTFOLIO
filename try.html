@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PGYJ Infinite Animation</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        overflow: hidden;
+        color: white;
+      }
+
+      .container {
+        text-align: center;
+        width: 100%;
+        max-width: 800px;
+        padding: 20px;
+      }
+
+      .animation-container {
+        position: relative;
+        height: 400px;
+        margin: 40px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Static Text */
+      .static-text {
+        font-size: 5rem;
+        font-weight: 900;
+        letter-spacing: 5px;
+        color: white;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        animation: fadeIn 1.5s ease-out forwards,
+          transformToLogo 2s 2s ease-in-out forwards;
+      }
+
+      /* Logo */
+      .logo {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        animation: logoAppear 0.1s 4s forwards,
+          transformToProfile 2s 5s ease-in-out forwards;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Profile Picture */
+      .profile-pic {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        opacity: 0;
+        animation: profileAppear 0.1s 7s forwards, hideElement 0.1s 9s forwards;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .profile-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        animation: imageFade 1s 7s ease-out forwards;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes transformToLogo {
+        0% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(0.8) rotate(5deg);
+          opacity: 0.7;
+        }
+        100% {
+          transform: scale(0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes logoAppear {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes transformToProfile {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes profileAppear {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes imageFade {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Hide element after animation completes */
+      @keyframes hideElement {
+        0% {
+          visibility: visible;
+        }
+        100% {
+          visibility: hidden;
+        }
+      }
+
+      .progress-container {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        margin-top: 20px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: white;
+        border-radius: 4px;
+        animation: progress 9s linear infinite;
+      }
+
+      @keyframes progress {
+        0% {
+          width: 0%;
+        }
+        33% {
+          width: 33%;
+        }
+        66% {
+          width: 66%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="animation-container">
+        <!-- Static Text -->
+        <div class="static-text">PGYJ</div>
+
+        <!-- Logo -->
+        <div class="logo">
+          <img src="./assets/logo2.jpg" alt="Logo" />
+        </div>
+
+        <!-- Profile Picture -->
+        <div class="profile-pic">
+          <img src="./assets/profile.png" alt="Profile" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Script to handle the infinite loop properly
+      document.addEventListener("DOMContentLoaded", function () {
+        // Reset animations when they complete
+        const elements = document.querySelectorAll(
+          ".static-text, .logo, .profile-pic"
+        );
+
+        // Use a single interval to restart the entire sequence
+        setInterval(() => {
+          // Remove and re-add animations to reset them
+          elements.forEach((el) => {
+            el.style.animation = "none";
+            void el.offsetWidth; // Trigger reflow
+          });
+
+          // Re-apply animations
+          document.querySelector(".static-text").style.animation =
+            "fadeIn 1.5s ease-out forwards, transformToLogo 2s 2s ease-in-out forwards";
+          document.querySelector(".logo").style.animation =
+            "logoAppear 0.1s 4s forwards, transformToProfile 2s 5s ease-in-out forwards";
+          document.querySelector(".profile-pic").style.animation =
+            "profileAppear 0.1s 7s forwards, hideElement 0.1s 9s forwards";
+          document.querySelector(".profile-pic img").style.animation =
+            "imageFade 1s 7s ease-out forwards";
+        }, 9000); // 9 second loop
+      });
+    </script>
+  </body>
+</html>

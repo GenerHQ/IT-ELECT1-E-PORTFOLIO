@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pablito G. Yambing Jr. - Resume</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #3498db;
+        --secondary: #2c3e50;
+        --accent: #e74c3c;
+        --dark-bg: #121212;
+        --dark-card: #1e1e1e;
+        --dark-surface: #252525;
+        --dark-border: #333;
+        --text-primary: #e0e0e0;
+        --text-secondary: #b0b0b0;
+        --text-muted: #888;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: var(--dark-bg);
+        color: var(--text-primary);
+        line-height: 1.6;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .body-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .resume-card {
+        background: var(--dark-card);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        margin-bottom: 30px;
+        border: 1px solid var(--dark-border);
+      }
+
+      .header {
+        background: linear-gradient(135deg, var(--secondary) 0%, #1a2530 100%);
+        color: white;
+        padding: 40px;
+        position: relative;
+        border-bottom: 1px solid var(--dark-border);
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .profile-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 5px solid rgba(255, 255, 255, 0.2);
+        object-fit: cover;
+        background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 50px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .header-text {
+        flex: 1;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+        color: white;
+      }
+
+      .tagline {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        opacity: 0.9;
+        font-weight: 300;
+        color: #e0e0e0;
+      }
+
+      .summary {
+        margin-bottom: 25px;
+        line-height: 1.7;
+        color: #e0e0e0;
+        text-align: justify;
+      }
+
+      .contact-info {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 15px;
+        border-radius: 30px;
+        transition: var(--transition);
+        color: #e0e0e0;
+        cursor: pointer;
+      }
+
+      .contact-item:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .contact-item i {
+        color: var(--primary);
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        padding: 40px;
+      }
+
+      .section {
+        margin-bottom: 35px;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+        position: relative;
+        padding-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      h2:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: var(--primary);
+        border-radius: 4px;
+      }
+
+      h3 {
+        font-size: 1.3rem;
+        margin: 20px 0 15px;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--dark-border);
+      }
+
+      h3 i {
+        color: var(--primary);
+        font-size: 1.1rem;
+      }
+
+      p {
+        margin-bottom: 15px;
+        color: var(--text-secondary);
+      }
+
+      ul {
+        margin-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      li {
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 10px;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
+      li:before {
+        content: "▸";
+        color: var(--primary);
+        position: absolute;
+        left: -15px;
+        font-weight: bold;
+      }
+
+      .education-item,
+      .certification-item {
+        background: var(--dark-surface);
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--primary);
+        border: 1px solid var(--dark-border);
+      }
+
+      .education-item strong,
+      .certification-item strong {
+        color: var(--text-primary);
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .skill-tag {
+        background: var(--dark-surface);
+        color: var(--text-primary);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        border: 1px solid var(--dark-border);
+      }
+
+      .skill-tag:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+      }
+
+      .projects-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .project-column {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .project-section {
+        margin-bottom: 25px;
+        background: var(--dark-surface);
+        padding: 20px;
+        border-radius: 10px;
+        transition: var(--transition);
+        border: 1px solid var(--dark-border);
+      }
+
+      .project-section:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary);
+      }
+
+      .project-link {
+        color: var(--primary);
+        text-decoration: none;
+        display: block;
+        margin-bottom: 8px;
+        transition: var(--transition);
+        padding: 8px 0;
+        border-bottom: 1px dashed transparent;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .project-link:hover {
+        color: var(--accent);
+        border-bottom: 1px dashed var(--accent);
+        padding-left: 5px;
+      }
+
+      .project-link i {
+        font-size: 0.9rem;
+        width: 20px;
+        text-align: center;
+      }
+
+      .certificate-list,
+      .webinar-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .reflection-section {
+        margin-bottom: 25px;
+      }
+
+      .reflection-item {
+        background: var(--dark-surface);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        transition: var(--transition);
+        border-left: 4px solid var(--primary);
+        border: 1px solid var(--dark-border);
+        color: var(--text-secondary);
+      }
+
+      .reflection-item:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+
+      .reflection-item strong {
+        color: var(--text-primary);
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+      }
+
+      /* Animation Container Styles */
+      .animation-container {
+        position: relative;
+        width: 250px;
+        height: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Logo */
+      .logo {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        animation: logoAppear 2s ease-in-out forwards,
+          transformToProfile 2s 3s ease-in-out forwards;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Profile Picture */
+      .profile-pic {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        opacity: 0;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .profile-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+      }
+
+      /* Animations */
+      @keyframes logoAppear {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes transformToProfile {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes profileAppear {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes imageFade {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Image Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        animation: fadeIn 0.3s;
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 90%;
+        max-height: 90%;
+        margin-top: 2%;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        animation: zoomIn 0.3s;
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .close:hover {
+        color: var(--accent);
+      }
+
+      .caption {
+        margin: auto;
+        display: block;
+        width: 80%;
+        max-width: 700px;
+        text-align: center;
+        color: #ccc;
+        padding: 10px 0;
+        font-size: 1.1rem;
+      }
+
+      /* Email Modal Styles */
+      .email-modal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        animation: fadeIn 0.3s;
+      }
+
+      .email-modal-content {
+        background-color: var(--dark-card);
+        margin: 10% auto;
+        padding: 30px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--dark-border);
+        position: relative;
+        animation: slideIn 0.3s;
+      }
+
+      .email-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--dark-border);
+      }
+
+      .email-modal-title {
+        font-size: 1.5rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .email-modal-close {
+        color: var(--text-secondary);
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .email-modal-close:hover {
+        color: var(--accent);
+      }
+
+      .email-modal-body {
+        margin-bottom: 25px;
+      }
+
+      .email-modal-text {
+        margin-bottom: 20px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .email-options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .email-option {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: var(--dark-surface);
+        border-radius: 10px;
+        transition: var(--transition);
+        cursor: pointer;
+        border: 1px solid var(--dark-border);
+      }
+
+      .email-option:hover {
+        background: rgba(52, 152, 219, 0.1);
+        border-color: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .email-option-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+      }
+
+      .email-option-text {
+        flex: 1;
+      }
+
+      .email-option-title {
+        font-weight: bold;
+        color: var(--text-primary);
+        margin-bottom: 5px;
+      }
+
+      .email-option-description {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes zoomIn {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 30px 25px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--dark-border);
+        background: linear-gradient(135deg, var(--secondary) 0%, #1a2530 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .quote-container {
+        width: 100%;
+        padding: 12px 0;
+        border-top: 1px solid var(--dark-border);
+        border-bottom: 1px solid var(--dark-border);
+        margin: 10px 0;
+      }
+
+      /* Scrolling text with enhanced styling */
+      .scrolling-text {
+        display: inline-block;
+        white-space: nowrap;
+        animation: scroll-left 10s linear infinite;
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--primary);
+        padding: 8px 0;
+        font-weight: 500;
+      }
+
+      .scrolling-text:before {
+        content: "“";
+        font-size: 1.5rem;
+        color: var(--accent);
+        margin-right: 8px;
+      }
+
+      .scrolling-text:after {
+        content: "”";
+        font-size: 1.5rem;
+        color: var(--accent);
+        margin-left: 8px;
+      }
+
+      /* Keyframes for marquee effect */
+      @keyframes scroll-left {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .footer-info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      .footer-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .footer-item:hover {
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .footer-item i {
+        color: var(--primary);
+        font-size: 1rem;
+      }
+
+      .copyright {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        opacity: 0.7;
+      }
+
+      /* Pause animation on hover */
+      .quote-container:hover .scrolling-text {
+        animation-play-state: paused;
+      }
+
+      /* ========== RESPONSIVE STYLES ========== */
+
+      /* Large Tablets and Small Desktops */
+      @media (max-width: 992px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 30px;
+        }
+
+        .projects-container {
+          grid-template-columns: 1fr;
+        }
+
+        .animation-container {
+          width: 200px;
+          height: 200px;
+        }
+
+        .logo,
+        .profile-pic {
+          width: 200px;
+          height: 200px;
+        }
+      }
+
+      /* Tablets and Large Phones */
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+
+        .header {
+          padding: 30px 20px;
+        }
+
+        .profile-img {
+          width: 120px;
+          height: 120px;
+          font-size: 40px;
+        }
+
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .contact-info {
+          justify-content: center;
+        }
+
+        .content-grid {
+          padding: 20px;
+        }
+
+        .modal-content {
+          max-width: 95%;
+          margin-top: 10%;
+        }
+
+        .close {
+          top: 10px;
+          right: 20px;
+          font-size: 30px;
+        }
+
+        .email-modal-content {
+          margin: 15% auto;
+          padding: 20px;
+          width: 95%;
+        }
+
+        .animation-container {
+          width: 180px;
+          height: 180px;
+        }
+
+        .logo,
+        .profile-pic {
+          width: 180px;
+          height: 180px;
+        }
+
+        .footer {
+          padding: 25px 15px;
+        }
+
+        .footer-info {
+          gap: 20px;
+          flex-direction: column;
+        }
+
+        .scrolling-text {
+          font-size: 1rem;
+          animation-duration: 15s;
+        }
+
+        .quote-container {
+          padding: 10px 0;
+        }
+      }
+
+      /* Mobile Phones */
+      @media (max-width: 576px) {
+        body {
+          padding: 10px;
+        }
+
+        .header {
+          padding: 25px 15px;
+        }
+
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        .tagline {
+          font-size: 1rem;
+        }
+
+        .summary {
+          text-align: left;
+        }
+
+        .contact-info {
+          flex-direction: column;
+          gap: 10px;
+          align-items: center;
+        }
+
+        .contact-item {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .content-grid {
+          padding: 15px;
+          gap: 20px;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        h3 {
+          font-size: 1.2rem;
+        }
+
+        .project-section {
+          padding: 15px;
+        }
+
+        .skill-tags {
+          justify-content: center;
+        }
+
+        .email-options {
+          gap: 10px;
+        }
+
+        .email-option {
+          padding: 12px;
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .email-option-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 1.2rem;
+        }
+
+        .email-option-text {
+          width: 100%;
+        }
+
+        .animation-container {
+          width: 150px;
+          height: 150px;
+        }
+
+        .logo,
+        .profile-pic {
+          width: 150px;
+          height: 150px;
+        }
+
+        .scrolling-text {
+          font-size: 0.9rem;
+          animation-duration: 12s;
+        }
+
+        .footer-item {
+          font-size: 0.8rem;
+        }
+
+        .footer-info {
+          flex-direction: column;
+          gap: 15px;
+        }
+      }
+
+      /* Very Small Phones */
+      @media (max-width: 400px) {
+        h1 {
+          font-size: 1.6rem;
+        }
+
+        .tagline {
+          font-size: 0.9rem;
+        }
+
+        .header {
+          padding: 20px 10px;
+        }
+
+        .content-grid {
+          padding: 10px;
+        }
+
+        .animation-container {
+          width: 120px;
+          height: 120px;
+        }
+
+        .logo,
+        .profile-pic {
+          width: 120px;
+          height: 120px;
+        }
+
+        .footer {
+          padding: 20px 10px;
+        }
+
+        .footer-item {
+          flex-direction: column;
+          gap: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="body-container">
+      <div class="resume-card">
+        <div class="header">
+          <div class="header-content">
+            <div class="header-text">
+              <h1>Pablito G. Yambing Jr.</h1>
+              <p class="tagline">
+                Building solutions with a customer-first approach
+              </p>
+              <p class="summary">
+                Experienced and well-rounded member of workforce. Dedicated to
+                identifying client needs and delivering effective solutions to
+                all problems. Able to handle different areas and field of job
+                with one main goal to work for the Customer having the outmost
+                service.
+              </p>
+              <div class="contact-info">
+                <div class="contact-item">
+                  <i class="fas fa-phone"></i>
+                  <span>+63-9071441188</span>
+                </div>
+                <div class="contact-item" onclick="showEmailModal()">
+                  <i class="fas fa-envelope"></i>
+                  <span>yambingpablitojrg@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>Rodriguez, Rizal</span>
+                </div>
+              </div>
+            </div>
+            <div class="animation-container">
+              <!-- Logo -->
+              <div class="logo">
+                <img src="./assets/logo2.jpg" alt="Logo" />
+              </div>
+
+              <!-- Profile Picture -->
+              <div class="profile-pic">
+                <img src="./assets/profile.png" alt="Profile" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rest of your content remains the same -->
+        <div class="content-grid">
+          <div class="left-column">
+            <div class="section">
+              <h2>
+                <i class="fas fa-graduation-cap"></i> Educational Background
+              </h2>
+
+              <h3><i class="fas fa-university"></i> Education</h3>
+              <div class="education-item">
+                <strong>Colegio de Montalban (CdM) | Rodriguez, Rizal</strong>
+                <p>
+                  Graduating Student – Bachelor of Science in Information
+                  Technology (BSIT)
+                </p>
+                <strong
+                  >Pamantasan ng Montalban (PnM) | Rodriguez, Rizal</strong
+                >
+                <p>
+                  Graduated – Diploma in Information and Communication
+                  Technology (ICT) – With High Honor
+                </p>
+              </div>
+              <ul>
+                <li>
+                  <strong>Kasiglahan Village National High School</strong> |
+                  Rodriguez, Rizal
+                </li>
+                <li>
+                  <strong>Kasiglahan Village Elementary School</strong> |
+                  Rodriguez, Rizal
+                </li>
+                <li>
+                  <strong>General Roxas Elementary School</strong> | Quezon City
+                </li>
+                <li>
+                  <strong>Padre Gomez Elementary School</strong> | Sta. Cruz
+                  Manila
+                </li>
+              </ul>
+
+              <h3><i class="fas fa-award"></i> Certifications</h3>
+              <div class="certification-item">
+                <strong>Civil Service Examination – Professional Level</strong>
+                <p>March 2017</p>
+              </div>
+              <div class="certification-item">
+                <strong
+                  >National Certificate II – Computer Hardware Servicing</strong
+                >
+                <p>March 2013</p>
+              </div>
+            </div>
+
+            <div class="section">
+              <h2><i class="fas fa-star"></i> Skills and Qualifications</h2>
+              <ul>
+                <li>
+                  <strong>Office Productivity Tools:</strong> Advanced
+                  proficiency in Microsoft Word, Excel, and PowerPoint for
+                  documentation, reporting, and presentations.
+                </li>
+                <li>
+                  <strong>Communication:</strong> Strong written and oral
+                  communication skills; experienced in customer interaction,
+                  stakeholder engagement, and professional documentation.
+                </li>
+                <li>
+                  <strong>Customer Service & Collections:</strong> Skilled in
+                  handling customer concerns, billing issues, and debt
+                  collection with empathy and efficiency.
+                </li>
+                <li>
+                  <strong>Credit Processing & Quality Assurance:</strong>
+                  Experienced in validating loan applications, verifying credit
+                  histories, and ensuring compliance with company standards
+                  through call monitoring and complaint investigation.
+                </li>
+                <li>
+                  <strong>Technical Expertise:</strong>
+                  <ul>
+                    <li>Computer Hardware Servicing (NC II Certified)</li>
+                    <li>Frontend Development (HTML, CSS, JavaScript)</li>
+                    <li>Java Programming and Web Design</li>
+                    <li>Graphic Design with Photoshop</li>
+                    <li>SEO and Digital Marketing Foundations</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>ICT & Digital Innovation:</strong> Knowledgeable in
+                  cybersecurity, data privacy, AI adoption, IoT applications,
+                  and serverless architecture for public service delivery.
+                </li>
+                <li>
+                  <strong>Analytical & Problem-Solving:</strong> Adept at skip
+                  tracing, resolving billing disputes, and synthesizing
+                  operational challenges into actionable solutions.
+                </li>
+                <li>
+                  <strong>Collaboration & Leadership:</strong> Proven ability to
+                  work in team-oriented environments, support organizational
+                  goals, and contribute to youth-focused digital governance
+                  initiatives.
+                </li>
+                <li>
+                  <strong>Continuous Learning:</strong> Actively engaged in
+                  professional development through certifications and training
+                  in UI/UX design, design thinking, blockchain, and generative
+                  AI prompt engineering.
+                </li>
+              </ul>
+
+              <h3><i class="fas fa-code"></i> Technical Skills</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">HTML/CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">Web Design</span>
+                <span class="skill-tag">Photoshop</span>
+                <span class="skill-tag">SEO</span>
+                <span class="skill-tag">Cybersecurity</span>
+                <span class="skill-tag">IoT</span>
+                <span class="skill-tag">Data Privacy</span>
+                <span class="skill-tag">AI Adoption</span>
+                <span class="skill-tag">Blockchain</span>
+                <span class="skill-tag">UI/UX Design</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-column">
+            <div class="section">
+              <h2><i class="fas fa-briefcase"></i> Projects / Works</h2>
+              <div class="projects-container">
+                <div class="project-column">
+                  <div class="project-section">
+                    <h3><i class="fas fa-laptop-code"></i> Capstone Project</h3>
+                    <a
+                      href="https://fny.infinityfreeapp.com/"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> Future Natin
+                      Youth (FNY) HUB
+                    </a>
+                    <p>
+                      <strong>Project Title:</strong>
+                      <em
+                        >Information Management System with Quick-Response
+                        Technology for the operational efficiency of Future
+                        Natin Youth Organization
+                      </em>
+                    </p>
+                  </div>
+
+                  <div class="project-section">
+                    <h3><i class="fas fa-tasks"></i> IT Elect 1 Activities</h3>
+                    <a
+                      href="https://generhq.github.io/Resume-Website/myresume.html"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> Resume Website
+                      (HTML)
+                    </a>
+                    <a
+                      href="https://generhq.github.io/HTML-CSS-Resume/myresume_html+css.html"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> Resume Website
+                      (HTML+CSS)
+                    </a>
+                    <a
+                      href="https://generhq.github.io/HTML-Student-Info-Form/studentinfoform.html"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> Student Info Form
+                      (HTML)
+                    </a>
+                    <a
+                      href="https://generhq.github.io/Registration-Form-with-Validation/studentinfoformwithcssjs.html"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> Registration Form
+                      with Validation (HTML+CSS+JS)
+                    </a>
+                    <a
+                      href="https://generhq.github.io/Practical-Output-in-JavaScript/practicaloutputinjs.html"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> Practical Output
+                      in JavaScript
+                    </a>
+                    <a
+                      href="https://generhq.github.io/JQuery-Revised-Form-Validation/studentinfoformwithjquery.html"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> JQuery Revised
+                      Form Validation
+                    </a>
+                    <a
+                      href="https://generhq.github.io/Dynamic-Quiz-App-JQuery/dynamicquizapp.html"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> Dynamic Quiz App
+                      (JQuery)
+                    </a>
+                    <a
+                      href="https://itelect1.kesug.com/"
+                      target="_blank"
+                      class="project-link"
+                    >
+                      <i class="fas fa-external-link-alt"></i> PHP Individual
+                      Activity with Database Connection (Firebase)
+                    </a>
+                  </div>
+                </div>
+
+                <div class="project-column">
+                  <div class="project-section">
+                    <h3>
+                      <i class="fas fa-certificate"></i> MOOC Certificates
+                    </h3>
+                    <div class="certificate-list">
+                      <a
+                        href="#"
+                        onclick="showImage('MOOC_HTML.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> HTML Certificate
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('MOOC_CSS.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> CSS Certificate
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('MOOC_JAVASCRIPT.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> JavaScript Certificate
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('MOOC_JQUERY.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> JQuery Certificate
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="project-section">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Webinars</h3>
+                    <div class="webinar-list">
+                      <a
+                        href="#"
+                        onclick="showImage('AI-Powered Future-Mastering Prompt-September_6_2025.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> AI-Powered Future-Mastering
+                        Prompt
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('Internet of Things in Smart Cities Training-September_24_2025.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> Internet of Things in Smart
+                        Cities Training
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('Intro to Cybersecurity and Network Security-October_29_2025.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> Intro to Cybersecurity and
+                        Network Security
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('SEO for Improving Public Access to Government Information-June_16_2025.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> SEO for Improving Public
+                        Access to Government Information
+                      </a>
+
+                      <a
+                        href="#"
+                        onclick="showImage('Smart Chips, Safer Systems-June_14_2025.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> Software Development and
+                        Design Thinking
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('Tech-Driven Projects-Effective ICT Planning-October_17_2025.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> Tech-Driven
+                        Projects-Effective ICT Planning
+                      </a>
+                      <a
+                        href="#"
+                        onclick="showImage('UI and UX Design-June_20_2025.jpg'); return false;"
+                        class="project-link"
+                      >
+                        <i class="fas fa-image"></i> UI and UX Design
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h2><i class="fas fa-lightbulb"></i> Reflections</h2>
+
+              <div class="reflection-section">
+                <div class="reflection-item">
+                  Learned adaptability, resilience, and teamwork through group
+                  projects, research activities, and collaborative coursework.
+                </div>
+                <div class="reflection-item">
+                  Earned certifications in ICT, programming, cybersecurity, and
+                  AI adoption, reinforcing the importance of continuous learning
+                  in a fast-changing digital landscape. Strengthened growth
+                  mindset through web development projects, pairing technical
+                  expertise with clear, accessible communication.
+                </div>
+                <div class="reflection-item">
+                  Deepened advocacy for digital governance by participating in
+                  ICT webinars, promoting inclusivity, ethics, and youth
+                  empowerment in academic communities. Realized that success in
+                  school depends on balancing technical skills with empathy,
+                  leadership, and problem-solving.
+                </div>
+
+                <strong>Future plans include:</strong><br />
+                <br />
+                <ul>
+                  <li>
+                    Pursuing advanced studies and specialized certifications
+                  </li>
+                  <li>
+                    Transitioning into project leadership roles in academic and
+                    youth-driven initiatives
+                  </li>
+                  <li>
+                    Exploring emerging fields such as blockchain, IoT, and
+                    serverless architecture
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="footer-content">
+            <div class="quote-container">
+              <div class="scrolling-text">
+                The human spirit must prevail over technology. – Albert Einstein
+              </div>
+            </div>
+
+            <div class="footer-info">
+              <div class="footer-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Rodriguez, Rizal, Philippines</span>
+              </div>
+              <div class="footer-item" onclick="showEmailModal()">
+                <i class="fas fa-envelope"></i>
+                <span>yambingpablitojrg@gmail.com</span>
+              </div>
+              <div class="footer-item">
+                <i class="fas fa-phone"></i>
+                <span>+63 907 144 1188</span>
+              </div>
+            </div>
+
+            <div class="copyright">
+              &copy; 2024 Pablito G. Yambing Jr. | Portfolio for Academic
+              Purposes Only
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img class="modal-content" id="modalImage" />
+      <div id="caption" class="caption"></div>
+    </div>
+
+    <!-- Email Modal -->
+    <div id="emailModal" class="email-modal">
+      <div class="email-modal-content">
+        <div class="email-modal-header">
+          <div class="email-modal-title">
+            <i class="fas fa-envelope"></i>
+            <span>Contact via Email</span>
+          </div>
+          <span class="email-modal-close" onclick="closeEmailModal()"
+            >&times;</span
+          >
+        </div>
+        <div class="email-modal-body">
+          <p class="email-modal-text">
+            Choose how you'd like to contact me via email:
+          </p>
+          <div class="email-options">
+            <div class="email-option" onclick="openEmailClient()">
+              <div class="email-option-icon">
+                <i class="fas fa-envelope-open"></i>
+              </div>
+              <div class="email-option-text">
+                <div class="email-option-title">Open Email Client</div>
+                <div class="email-option-description">
+                  Opens your default email application with my address
+                  pre-filled
+                </div>
+              </div>
+            </div>
+            <div class="email-option" onclick="copyEmailToClipboard()">
+              <div class="email-option-icon">
+                <i class="fas fa-copy"></i>
+              </div>
+              <div class="email-option-text">
+                <div class="email-option-title">Copy Email Address</div>
+                <div class="email-option-description">
+                  Copies my email address to your clipboard
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Get the modals
+      const imageModal = document.getElementById("imageModal");
+      const modalImg = document.getElementById("modalImage");
+      const captionText = document.getElementById("caption");
+      const emailModal = document.getElementById("emailModal");
+
+      // Function to show images in modal
+      function showImage(imageName) {
+        imageModal.style.display = "block";
+        modalImg.src = "assets/" + encodeURIComponent(imageName);
+        captionText.innerHTML = imageName;
+      }
+
+      // Function to close the image modal
+      function closeModal() {
+        imageModal.style.display = "none";
+      }
+
+      // Function to show email modal
+      function showEmailModal() {
+        if (emailModal) {
+          emailModal.style.display = "block";
+        }
+      }
+
+      // Function to close email modal
+      function closeEmailModal() {
+        if (emailModal) {
+          emailModal.style.display = "none";
+        }
+      }
+
+      // Function to open email client
+      function openEmailClient() {
+        window.location.href = "mailto:yambingpablitojrg@gmail.com";
+        closeEmailModal();
+      }
+
+      // Function to copy email to clipboard
+      function copyEmailToClipboard() {
+        const email = "yambingpablitojrg@gmail.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(email)
+            .then(function () {
+              alert("Email address copied to clipboard: " + email);
+              closeEmailModal();
+            })
+            .catch(function () {
+              fallbackCopyToClipboard(email);
+            });
+        } else {
+          fallbackCopyToClipboard(email);
+        }
+      }
+
+      // Fallback copy method for older browsers
+      function fallbackCopyToClipboard(email) {
+        const textArea = document.createElement("textarea");
+        textArea.value = email;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand("copy");
+          alert("Email address copied to clipboard: " + email);
+        } catch (err) {
+          alert("Failed to copy email address: " + err);
+        }
+        document.body.removeChild(textArea);
+        closeEmailModal();
+      }
+
+      // Close modals when clicking outside the content
+      if (imageModal) {
+        imageModal.addEventListener("click", function (event) {
+          if (event.target === imageModal) {
+            closeModal();
+          }
+        });
+      }
+
+      if (emailModal) {
+        emailModal.addEventListener("click", function (event) {
+          if (event.target === emailModal) {
+            closeEmailModal();
+          }
+        });
+      }
+
+      // Close modals with Escape key
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal();
+          closeEmailModal();
+        }
+      });
+
+      // Animation loop script
+      document.addEventListener("DOMContentLoaded", function () {
+        const logo = document.querySelector(".logo");
+        const profilePic = document.querySelector(".profile-pic");
+        const profileImg = document.querySelector(".profile-pic img");
+
+        function startAnimation() {
+          // Reset all elements
+          logo.style.animation = "none";
+          profilePic.style.animation = "none";
+          profileImg.style.animation = "none";
+
+          // Force reflow
+          void logo.offsetWidth;
+          void profilePic.offsetWidth;
+          void profileImg.offsetWidth;
+
+          // Apply animations
+          logo.style.animation =
+            "logoAppear 2s ease-in-out forwards, transformToProfile 2s 3s ease-in-out forwards";
+          profilePic.style.animation = "profileAppear 0.1s 5s forwards";
+          profileImg.style.animation = "imageFade 1s 5s ease-out forwards";
+        }
+
+        // Start the initial animation
+        startAnimation();
+
+        // Set up the infinite loop
+        setInterval(() => {
+          startAnimation();
+        }, 6000); // 6 second loop (shorter since we removed the static text)
+      });
+    </script>
+  </body>
+</html>
